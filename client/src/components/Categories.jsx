@@ -7,6 +7,9 @@ import {
   Rocket,
   UserRound,
   ArrowRight,
+  Languages,
+  Feather,
+  Sparkles,
 } from "lucide-react";
 
 const categories = [
@@ -46,74 +49,100 @@ const categories = [
     icon: UserRound,
     count: "55+ Books",
   },
+  {
+    title: "Malayalam Fiction",
+    description: "Explore beautiful stories in Malayalam.",
+    icon: Languages,
+    count: "40+ Books",
+  },
+  {
+    title: "Malayalam Biography",
+    description: "Discover inspiring Malayalam life stories.",
+    icon: Feather,
+    count: "25+ Books",
+  },
+  {
+    title: "Malayalam Thriller",
+    description: "Enjoy suspense and mystery in Malayalam.",
+    icon: Sparkles,
+    count: "30+ Books",
+  },
 ];
 
 export default function Categories() {
   return (
-    <section className="bg-[#F8F3E8] py-20 px-6 lg:px-10">
+    <section className="bg-[#F8F3E8] py-16 md:py-20 px-6 lg:px-10 overflow-hidden">
       <div className="max-w-7xl mx-auto">
 
+        {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
           <div>
-            <p className="text-[#A47B3C] text-xs uppercase tracking-[3px] mb-3">
-              Find Your Next Read
+            <p className="font-['Lato'] text-[#A47B3C] text-xs font-semibold uppercase tracking-[3px] mb-2">
+              Curated Shelves
             </p>
 
-            <h2 className="text-3xl md:text-4xl text-[#58151D] font-semibold">
+            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-bold text-[#58151D]">
               Browse by Category
             </h2>
 
-            <p className="text-[#766B60] text-sm mt-3">
-              Explore books across different genres and interests.
+            <p className="font-['Lato'] text-[#766B60] text-sm md:text-base mt-3 leading-7 max-w-xl">
+              Explore curated and member-contributed shelves across major
+              reading interests.
             </p>
           </div>
 
           <Link
             to="/catalogue"
-            className="text-[#58151D] text-sm font-semibold flex items-center gap-2 mt-5 md:mt-0 hover:gap-3 transition-all"
+            className="font-['Lato'] text-[#58151D] text-sm font-semibold flex items-center gap-2 mt-5 md:mt-0 hover:gap-3 transition-all duration-300"
           >
-            View All Books <ArrowRight size={16} />
+            Explore All Books
+            <ArrowRight size={16} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* Category Cards */}
+        <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-6 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
+
           {categories.map((category, index) => {
             const Icon = category.icon;
 
             return (
               <Link
-                to="/catalogue"
+                to={`/catalogue?category=${encodeURIComponent(category.title)}`}
                 key={index}
-                className="group bg-[#FCFAF5] border border-[#DED5C7] rounded-xl p-6 hover:border-[#58151D] hover:shadow-md transition-all duration-300"
+                className="group min-w-[85%] sm:min-w-0 snap-center bg-[#FCFAF5] border border-[#DED5C7] rounded-xl p-6 hover:border-[#58151D] hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-full bg-[#F0E7D7] flex items-center justify-center group-hover:bg-[#58151D] transition">
+
+                  <div className="w-12 h-12 rounded-full bg-[#F0E7D7] flex items-center justify-center group-hover:bg-[#58151D] transition-all duration-300">
                     <Icon
                       size={22}
-                      className="text-[#58151D] group-hover:text-white transition"
+                      strokeWidth={1.7}
+                      className="text-[#58151D] group-hover:text-[#D8B66E] transition"
                     />
                   </div>
 
                   <ArrowRight
                     size={18}
-                    className="text-[#A99B89] group-hover:text-[#58151D] group-hover:translate-x-1 transition"
+                    className="text-[#A99B89] group-hover:text-[#58151D] group-hover:translate-x-1 transition-all"
                   />
                 </div>
 
-                <h3 className="text-lg font-semibold text-[#30251F] mb-2">
+                <h3 className="font-['Playfair_Display'] text-xl font-semibold text-[#30251F] mb-2 group-hover:text-[#58151D] transition">
                   {category.title}
                 </h3>
 
-                <p className="text-sm text-[#766B60] mb-4">
+                <p className="font-['Lato'] text-sm text-[#766B60] mb-4 leading-6">
                   {category.description}
                 </p>
 
-                <span className="text-xs text-[#A47B3C] font-semibold">
+                <span className="font-['Lato'] text-xs text-[#A47B3C] font-semibold tracking-wide">
                   {category.count}
                 </span>
               </Link>
             );
           })}
+
         </div>
 
       </div>

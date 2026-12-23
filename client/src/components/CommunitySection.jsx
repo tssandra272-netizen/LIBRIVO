@@ -21,18 +21,17 @@ export default function CommunitySection() {
           <div>
 
             <p className="text-[#8B6536] text-[10px] uppercase tracking-[2px]">
-              Community Book Sharing
+               ──── Community Book Sharing
             </p>
 
-            <h2 className="font-display text-3xl md:text-4xl text-[#30251F] mt-3 leading-tight">
-              Share Books From Your Personal Shelf
+            <h2 className="font-serif text-3xl md:text-4xl text-[#30251F] mt-3 leading-tight">
+              Share Books From
+              <br />
+              Your Personal Shelf
             </h2>
 
             <p className="text-[#766B60] text-sm leading-7 mt-5">
-              Every registered member can act as both a reader and
-              a book contributor. Share your personally owned books
-              with our reading community and help others discover
-              wonderful stories.
+              Every registered member can act as both a reader and a book contributor. Submit personally owned titles with photos and condition notes—our administrators verify every listing, coordinate pickup, and protect your private contact details.
             </p>
 
             <Link

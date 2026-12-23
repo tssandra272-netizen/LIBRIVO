@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+
 import {
   BookOpen,
   Menu,
   X,
   ArrowRight,
   UserRound,
+  Truck,
+  Headset,
+  ShieldCheck,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -14,7 +18,9 @@ export default function Navbar() {
   const links = [
     ["Home", "/"],
     ["Catalogue", "/catalogue"],
+    ["How It Works", "/HowItWorks"],
     ["Memberships", "/memberships"],
+    ["Blog", "/blog"],
     ["About Us", "/about"],
     ["Contact", "/contact"],
   ];
@@ -30,39 +36,65 @@ export default function Navbar() {
     <header className="w-full">
 
       {/* Announcement Bar */}
-      <div className="bg-[#58151D] text-white text-center py-2 px-4">
-        <p className="font-sans text-[10px] md:text-xs tracking-wide">
-          Discover your next favourite book with LIBRIVO.
-          <Link
-            to="/memberships"
-            className="text-[#D8B66E] ml-2 underline"
-          >
-            Join Today →
-          </Link>
-        </p>
+      <div className="bg-[#58151D] text-white px-6 py-2.5">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 md:gap-4">
+
+          <div className="flex items-center gap-2 text-[10px] md:text-xs">
+            <Truck size={15} className="text-[#D8B66E] shrink-0" />
+            <span>
+              Doorstep delivery & scheduled pickup · Plans from ₹99/mo
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 text-[10px] md:text-xs">
+            <Headset size={15} className="text-[#D8B66E]" />
+            <span>Support & Enquiries</span>
+          </div>
+
+          <div className="flex items-center gap-2 text-[10px] md:text-xs">
+            <ShieldCheck size={15} className="text-[#D8B66E]" />
+            <span>100% Inspected Copies</span>
+          </div>
+
+        </div>
       </div>
 
       {/* Navigation */}
       <nav className="bg-[#F8F3E8] border-b border-[#E5DCCB]">
+
         <div className="max-w-7xl mx-auto px-6 lg:px-10 min-h-[76px] flex items-center justify-between">
 
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <BookOpen size={29} className="text-[#58151D]" />
+          {/* LIBRIVO Logo */}
+          <Link to="/" className="flex items-center gap-3">
 
-            <div>
-              <h1 className="font-display text-2xl font-bold text-[#58151D] tracking-wide">
+            <div className="w-12 h-12 bg-[#58151D] rounded-xl flex items-center justify-center shadow-sm">
+              <BookOpen
+                size={27}
+                strokeWidth={1.6}
+                className="text-[#D8B66E]"
+              />
+            </div>
+
+            <div className="flex flex-col">
+              <h1
+                className="text-2xl font-bold text-[#58151D] tracking-wide leading-tight"
+                style={{
+                  fontFamily: "'Playfair Display', serif",
+                }}
+              >
                 LIBRIVO
               </h1>
 
-              <p className="font-sans text-[8px] uppercase tracking-[2px] text-[#766B60]">
-                Read · Share · Repeat
+              <p className="font-sans text-[9px] uppercase tracking-[3px] font-semibold text-[#766B60] mt-1">
+                Book Club
               </p>
             </div>
+
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-7">
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-6">
+
             {links.map(([name, path]) => (
               <NavLink
                 key={path}
@@ -73,9 +105,10 @@ export default function Navbar() {
                 {name}
               </NavLink>
             ))}
+
           </div>
 
-          {/* Desktop Login and Register */}
+          {/* Login and Register */}
           <div className="hidden lg:flex items-center gap-3">
 
             <Link

@@ -3,19 +3,19 @@ const testimonials = [
     quote:
       "Getting books delivered and picked up from my doorstep saves both time and money. I can explore more authors every month without buying up unread hardcovers.",
     name: "Pranav G.",
-    role: "Regular Reader",
+    role: "IT Professional · Standard Plan",
   },
   {
     quote:
       "As a literature student, I need access to academic and classic titles without buying every reference book at retail price. Inspected copies arrive in pristine condition.",
     name: "Priya S.",
-    role: "College Student",
+    role: "College Student · Basic Plan",
   },
   {
     quote:
       "Publishing books from my own shelf at our local reading circle has helped our business and design titles while keeping our contact details private.",
     name: "Amit J.",
-    role: "Book Contributor",
+    role: "Book Club Organizer · Premium Plan",
   },
 ];
 
@@ -27,20 +27,22 @@ export default function ReaderBenefits() {
         {/* Section Heading */}
         <div className="flex items-end justify-between mb-8">
           <div>
-            <p className="text-[#8B6536] uppercase tracking-[2px] text-[10px]">
+
+            <p className="font-mono font-normal text-black uppercase tracking-[2px] text-xs">
               Reader Perspectives
             </p>
 
-            <h2 className="font-display text-2xl md:text-3xl text-[#30251F] mt-2">
+            <h2 className="font-serif font-bold text-3xl md:text-4xl text-[#1A1A1A] mt-2">
               Loved by Readers & Book Clubs
             </h2>
 
-            <p className="text-[#766B60] text-xs mt-2">
-              Experiences from our reading community.
+            <p className="font-mono font-normal text-black text-sm mt-2">
+              Illustrative reader scenarios across students, working professionals, and neighborhood book clubs.
             </p>
+
           </div>
 
-          <span className="hidden md:block text-[#8B6536] text-[10px] uppercase tracking-wider">
+          <span className="hidden md:block font-mono font-normal text-black text-xs uppercase tracking-wider">
             Sample Reader Stories →
           </span>
         </div>
@@ -53,18 +55,21 @@ export default function ReaderBenefits() {
               key={item.name}
               className="border-t border-[#CDBD9F] pt-5"
             >
-              <p className="font-display text-base md:text-lg italic leading-7 text-[#30251F]">
+
+              <p className="font-serif text-lg md:text-xl font-bold italic leading-8 text-black">
                 “{item.quote}”
               </p>
 
               <div className="mt-6">
-                <h3 className="text-sm font-semibold text-[#58151D]">
+
+                <h3 className="text-base font-semibold text-[#58151D]">
                   {item.name}
                 </h3>
 
-                <p className="text-[#766B60] text-[10px] mt-1">
+                <p className="text-[#766B60] text-xs mt-1">
                   {item.role}
                 </p>
+
               </div>
             </div>
           ))}
